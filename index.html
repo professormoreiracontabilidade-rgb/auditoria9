@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Questão 9 - NBC TA 265 | Professor Moreira</title>
+<style>
+:root{
+  --azul:#062a63; --azul2:#0b4ea2; --verde:#14b86a; --amarelo:#ffd84d;
+  --vermelho:#e63946; --bg:#eef5ff; --card:#ffffff; --texto:#102033;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;height:100%;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--texto);overflow:hidden}
+.app{width:100vw;height:100vh;max-width:480px;margin:0 auto;background:linear-gradient(180deg,#eaf3ff,#ffffff);position:relative;overflow:hidden}
+.screen{position:absolute;inset:0;padding:18px;display:none;overflow-y:auto}
+.screen.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:.25;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+.header{
+  background:linear-gradient(135deg,var(--azul),var(--azul2));
+  color:white;border-radius:22px;padding:18px 14px;text-align:center;box-shadow:0 8px 22px rgba(6,42,99,.25)
+}
+.header .curso{font-size:15px;font-weight:800;letter-spacing:.8px}
+.header .prof{font-size:24px;font-weight:900;margin-top:4px}
+.badge{display:inline-block;background:var(--amarelo);color:#222;border-radius:999px;padding:8px 14px;font-weight:900;margin:12px 0 4px}
+.card{background:var(--card);border-radius:22px;padding:18px;margin-top:16px;box-shadow:0 8px 22px rgba(0,0,0,.12)}
+h1{font-size:24px;margin:8px 0 10px;color:var(--azul)}
+h2{font-size:22px;margin:8px 0 12px;color:var(--azul)}
+h3{font-size:19px;margin:16px 0 8px;color:#0b4ea2}
+p,li{font-size:18px;line-height:1.45}
+.questao{font-size:18px;line-height:1.42}
+.alternativas p{margin:10px 0;padding:10px;border-radius:12px;background:#f3f7ff}
+.ok{background:#e8fff3;border-left:6px solid var(--verde);padding:12px;border-radius:12px;margin:12px 0}
+.err{background:#fff0f0;border-left:6px solid var(--vermelho);padding:12px;border-radius:12px;margin:12px 0}
+input{width:100%;font-size:19px;padding:14px;border:2px solid #bfd3ef;border-radius:14px;margin:8px 0 12px}
+button{
+  border:0;border-radius:16px;padding:14px 16px;font-size:17px;font-weight:900;cursor:pointer;
+  background:var(--verde);color:white;box-shadow:0 6px 16px rgba(20,184,106,.3)
+}
+.nav{position:absolute;left:0;right:0;bottom:0;background:white;padding:10px 12px;display:flex;gap:8px;box-shadow:0 -6px 18px rgba(0,0,0,.08)}
+.nav button{flex:1;font-size:15px;padding:13px 8px}
+.nav .back{background:#60708a}.nav .reset{background:#e63946}
+.contentPad{padding-bottom:86px}
+.progress{height:8px;background:#dce8f9;border-radius:99px;overflow:hidden;margin:12px 0}
+.bar{height:100%;width:0;background:linear-gradient(90deg,var(--verde),#54d98f);transition:.25s}
+.resultado{font-size:26px;text-align:center;font-weight:900;color:var(--verde)}
+table{width:100%;border-collapse:collapse;font-size:17px;margin-top:10px}
+td,th{border:1px solid #ccd8ea;padding:10px;text-align:left}
+th{background:#e9f2ff}
+.small{font-size:14px;opacity:.85}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="screen active" id="login">
+    <div class="header">
+      <div class="curso">CURSO DE CONTABILIDADE</div>
+      <div class="prof">PROFESSOR MOREIRA</div>
+      <div class="badge">TREINAMENTO PESADO</div>
+      <h1 style="color:white;margin-bottom:0">AUDITORIA</h1>
+      <p style="margin:8px 0 0;font-size:17px">NBC TA 265 – Comunicação de Deficiências de Controle Interno</p>
+    </div>
+    <div class="card">
+      <h2>Identificação do aluno</h2>
+      <p>Preencha seus dados para iniciar o treinamento.</p>
+      <label><b>Nome</b></label>
+      <input id="nome" placeholder="Digite seu nome">
+      <label><b>WhatsApp</b></label>
+      <input id="whats" placeholder="Digite seu WhatsApp">
+      <button style="width:100%;margin-top:8px" onclick="entrar()">ENTRAR NO TREINAMENTO</button>
+      <p class="small">Professor Moreira • WhatsApp 61 985323574</p>
+    </div>
+  </section>
+
+  <section class="screen" id="s1">
+    <div class="contentPad">
+      <div class="header"><div class="curso">QUESTÃO 9</div><div class="prof">NBC TA 265</div></div>
+      <div class="progress"><div class="bar" id="bar1"></div></div>
+      <div class="card questao">
+        <h2>Enunciado</h2>
+        <p>A firma de auditoria Delta está conduzindo uma auditoria independente nas demonstrações financeiras da sociedade empresária YYY S.A.. Durante os procedimentos, o auditor responsável identificou uma deficiência significativa no controle interno relacionada à segregação de funções no departamento financeiro, o que pode aumentar o risco de fraudes e desvio de recursos da empresa.</p>
+        <p>Reconhecendo a urgência do problema, o auditor comunicou verbalmente a deficiência à administração da empresa para que medidas corretivas fossem tomadas o mais rápido possível. No entanto, a equipe de auditoria ficou em dúvida sobre a necessidade de formalizar essa comunicação por escrito.</p>
+        <p>Com base na NBC TA 265, assinale a afirmativa correta acerca da abordagem adequada do auditor em relação à comunicação dessa deficiência.</p>
+        <div class="alternativas">
+          <p><b>(A)</b> O auditor pode comunicar verbalmente a deficiência e deixar a critério da empresa a formalização por escrito.</p>
+          <p><b>(B)</b> Se a administração considerar que a deficiência não é relevante, o auditor pode decidir não a comunicar formalmente.</p>
+          <p><b>(C)</b> O auditor pode comunicar a deficiência apenas verbalmente, caso a administração se comprometa a corrigir o problema imediatamente.</p>
+          <p><b>(D)</b> O auditor deve comunicar a deficiência verbalmente em primeira instância, se necessário, mas é obrigado a formalizar a comunicação por escrito posteriormente.</p>
+          <p><b>(E)</b> O auditor deve aguardar até a emissão do relatório final para incluir a deficiência na sua comunicação escrita.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="s2">
+    <div class="contentPad">
+      <div class="header"><div class="curso">RESOLUÇÃO DETALHADA</div><div class="prof">Professor Moreira</div></div>
+      <div class="progress"><div class="bar" id="bar2"></div></div>
+      <div class="card">
+        <h2>O que diz a NBC TA 265?</h2>
+        <p>A NBC TA 265 trata da responsabilidade do auditor em comunicar deficiências de controle interno identificadas durante a auditoria.</p>
+        <div class="ok">
+          <p><b>Regra principal:</b> deficiência significativa deve ser comunicada por escrito à administração e, quando apropriado, aos responsáveis pela governança.</p>
+        </div>
+        <p>A comunicação verbal pode ser feita quando houver urgência, mas ela não substitui a comunicação escrita.</p>
+      </div>
+      <div class="card">
+        <h2>Aplicando ao caso</h2>
+        <p>Foi identificada deficiência significativa na segregação de funções do departamento financeiro, aumentando risco de fraude e desvio de recursos.</p>
+        <p>O auditor agiu corretamente ao comunicar verbalmente de imediato, mas ainda precisa formalizar por escrito posteriormente.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="s3">
+    <div class="contentPad">
+      <div class="header"><div class="curso">ANÁLISE DAS ALTERNATIVAS</div><div class="prof">Questão 9</div></div>
+      <div class="progress"><div class="bar" id="bar3"></div></div>
+      <div class="card">
+        <div class="err"><b>A – Errada.</b><br>A formalização por escrito não fica a critério da empresa. A responsabilidade é do auditor.</div>
+        <div class="err"><b>B – Errada.</b><br>Quem avalia a relevância da deficiência é o auditor, não a administração.</div>
+        <div class="err"><b>C – Errada.</b><br>Mesmo com compromisso de correção imediata, a comunicação escrita continua obrigatória.</div>
+        <div class="ok"><b>D – Correta.</b><br>O auditor pode comunicar verbalmente primeiro, se necessário, mas deve formalizar por escrito posteriormente.</div>
+        <div class="err"><b>E – Errada.</b><br>O auditor não deve aguardar o relatório final se a deficiência exige comunicação tempestiva.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="s4">
+    <div class="contentPad">
+      <div class="header"><div class="curso">MACETE PROFESSOR MOREIRA</div><div class="prof">V.E.E.</div></div>
+      <div class="progress"><div class="bar" id="bar4"></div></div>
+      <div class="card">
+        <h2>V.E.E. = Verbal → Escrita → Evidência</h2>
+        <ul>
+          <li><b>V</b> → comunicação verbal pode ocorrer imediatamente;</li>
+          <li><b>E</b> → depois deve haver comunicação escrita;</li>
+          <li><b>E</b> → essa comunicação integra a evidência do trabalho.</li>
+        </ul>
+        <div class="ok">
+          <p><b>Regra de ouro:</b> deficiência significativa = comunicação obrigatória por escrito.</p>
+        </div>
+        <p>Se a banca disser que o auditor comunicou apenas verbalmente uma deficiência significativa, marque como errado.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="s5">
+    <div class="contentPad">
+      <div class="header"><div class="curso">GABARITO</div><div class="prof">Questão 9</div></div>
+      <div class="progress"><div class="bar" id="bar5"></div></div>
+      <div class="card">
+        <div class="resultado">✅ Alternativa D</div>
+        <h2>Resumo Final</h2>
+        <table>
+          <tr><th>Alternativa</th><th>Situação</th></tr>
+          <tr><td>A</td><td>❌ Errada</td></tr>
+          <tr><td>B</td><td>❌ Errada</td></tr>
+          <tr><td>C</td><td>❌ Errada</td></tr>
+          <tr><td>D</td><td>✅ Correta</td></tr>
+          <tr><td>E</td><td>❌ Errada</td></tr>
+        </table>
+        <p><b>Conclusão:</b> comunicação verbal pode agilizar a solução, mas a NBC TA 265 exige comunicação escrita das deficiências significativas.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="nav" id="nav" style="display:none">
+    <button class="back" onclick="voltar()">◀ Anterior</button>
+    <button onclick="proximo()">Próximo ▶</button>
+    <button class="reset" onclick="reiniciar()">Reiniciar</button>
+  </div>
+</div>
+
+<script>
+let tela = Number(localStorage.getItem('pm_q9_tela') || 0);
+const total = 5;
+function show(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  if(n===0){document.getElementById('login').classList.add('active');document.getElementById('nav').style.display='none';}
+  else{document.getElementById('s'+n).classList.add('active');document.getElementById('nav').style.display='flex';}
+  tela=n; localStorage.setItem('pm_q9_tela', n);
+  for(let i=1;i<=total;i++){let b=document.getElementById('bar'+i); if(b)b.style.width=(n/total*100)+'%';}
+}
+function entrar(){
+  const nome=document.getElementById('nome').value.trim();
+  const whats=document.getElementById('whats').value.trim();
+  if(!nome || !whats){alert('Preencha Nome e WhatsApp para iniciar.');return;}
+  localStorage.setItem('pm_nome',nome); localStorage.setItem('pm_whats',whats); show(1);
+}
+function proximo(){ if(tela<total) show(tela+1); }
+function voltar(){ if(tela>1) show(tela-1); else show(0); }
+function reiniciar(){ localStorage.removeItem('pm_q9_tela'); show(0); }
+if(localStorage.getItem('pm_nome')){document.getElementById('nome').value=localStorage.getItem('pm_nome')||'';document.getElementById('whats').value=localStorage.getItem('pm_whats')||'';}
+show(tela);
+</script>
+</body>
+</html>
